@@ -1,0 +1,10 @@
+# Decompiled and extracted game content: reference only, never committed or shipped.
+decompiled/
+
+# Build output
+build/
+dist/
+obj/
+bin/
+*.user
+__pycache__/
