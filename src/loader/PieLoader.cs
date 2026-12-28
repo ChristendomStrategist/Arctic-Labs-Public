@@ -226,7 +226,7 @@ namespace PlagueIncAccess.Loader
 
 		private static void PreloadNatives()
 		{
-			foreach (string f in new[] { "nvdaControllerClient64.dll", "SAAPI64.dll", "Tolk.dll" })
+			foreach (string f in new[] { "prism.dll" })
 			{
 				if (LoadLibraryW(Path.Combine(s_dir, f)) == IntPtr.Zero)
 				{

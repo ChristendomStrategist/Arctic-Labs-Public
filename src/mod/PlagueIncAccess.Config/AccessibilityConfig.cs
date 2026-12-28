@@ -6,7 +6,7 @@ public sealed class AccessibilityConfig
 {
 	public int Version { get; set; } = 1;
 
-	public string PreferredBackend { get; set; } = "tolk";
+	public string PreferredBackend { get; set; } = "prism";
 
 	public bool SpeechEnabled { get; set; } = true;
 

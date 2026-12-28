@@ -55,10 +55,9 @@ public static class SCBootstrap
 			AccessibilityUtils.EnableLogs(enabled: true);
 			Loc.Init();
 			AccessibilityConfig config = new AccessibilityConfig();
-			IScreenReaderBackend[] backends = new IScreenReaderBackend[4]
+			IScreenReaderBackend[] backends = new IScreenReaderBackend[3]
 			{
-				new NvdaBackend(),
-				new TolkBackend(),
+				new PrismBackend(),
 				new SapiBackend(),
 				new NullBackend()
 			};

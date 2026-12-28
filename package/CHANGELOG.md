@@ -12,6 +12,12 @@
 - The history buffer has its own Chat list, so messages are not lost among the moves.
 - In versus, the other player's starting country is no longer given away. Finding it is part of
   the game, and it is still announced when you do.
+- **Speech now goes through Prism instead of Tolk.** It works with NVDA, JAWS, System Access,
+  ZoomText, Window-Eyes, SenseReader, PC-Talker, ZDSR and Boy PC Reader, and uses the voices in
+  Windows when no screen reader is running.
+- **What the mod says with NVDA now reaches a braille display too.** Before, NVDA only spoke it.
+- If you close or restart your screen reader, or change to another, the mod follows it without
+  restarting the game.
 
 ## 1.16.0 — Every way to play, start to finish
 

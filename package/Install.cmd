@@ -38,6 +38,8 @@ if exist "%GAME%\doorstop_config.ini" (
 )
 call :cleanold "%GAME%\PlagueIncEvolved_Data\Managed" || goto :fail
 call :cleanold "%GAME%\ScenarioCreator\PlagueIncSC_Data\Managed" || goto :fail
+rem Speech libraries that earlier builds used; Prism has replaced them.
+for %%F in (Tolk.dll nvdaControllerClient64.dll SAAPI64.dll) do if exist "%GAME%\PIE-Access\%%F" del "%GAME%\PIE-Access\%%F"
 rem When this was unzipped straight into the game folder the files are already in place.
 if exist "%~dp0PlagueIncEvolved.exe" goto :done
 if not exist "%GAME%\PIE-Access" mkdir "%GAME%\PIE-Access"

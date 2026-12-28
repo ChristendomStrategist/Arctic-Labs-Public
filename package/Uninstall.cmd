@@ -33,7 +33,7 @@ call :cleanold "%GAME%\PlagueIncEvolved_Data\Managed" || goto :fail
 call :cleanold "%GAME%\ScenarioCreator\PlagueIncSC_Data\Managed" || goto :fail
 call :dropdoorstop "%GAME%"
 call :dropdoorstop "%GAME%\ScenarioCreator"
-for %%F in (0Harmony.dll Accessibility.dll PieLoader.dll SAAPI64.dll Tolk.dll nvdaControllerClient64.dll pie-access-version.txt loader.log loader-SC.log starting.tmp starting-SC.tmp LICENSES.txt) do if exist "%GAME%\PIE-Access\%%F" del "%GAME%\PIE-Access\%%F"
+for %%F in (0Harmony.dll Accessibility.dll PieLoader.dll prism.dll PRISM-LICENSES.txt SAAPI64.dll Tolk.dll nvdaControllerClient64.dll pie-access-version.txt loader.log loader-SC.log starting.tmp starting-SC.tmp LICENSES.txt) do if exist "%GAME%\PIE-Access\%%F" del "%GAME%\PIE-Access\%%F"
 rd "%GAME%\PIE-Access" 2>nul
 if exist "%GAME%\ScenarioCreator\PIE-Access\PieLoader.dll" del "%GAME%\ScenarioCreator\PIE-Access\PieLoader.dll"
 rd "%GAME%\ScenarioCreator\PIE-Access" 2>nul

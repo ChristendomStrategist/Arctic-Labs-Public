@@ -282,10 +282,9 @@ public static class AccessibilityMgr
 			Loc.Init();
 			AccessibilityConfig config = new AccessibilityConfig();
 			PIALog.Info("Config loaded. Building screen-reader backend chain...");
-			IScreenReaderBackend[] array = new IScreenReaderBackend[4]
+			IScreenReaderBackend[] array = new IScreenReaderBackend[3]
 			{
-				new NvdaBackend(),
-				new TolkBackend(),
+				new PrismBackend(),
 				new SapiBackend(),
 				new NullBackend()
 			};
