@@ -1,0 +1,15 @@
+PIE Access includes these components.
+
+Unity Doorstop 4.6.0 (winhttp.dll), by NeighTools. GNU LGPL 2.1.
+https://github.com/NeighTools/UnityDoorstop
+
+Harmony 2.3.6 (0Harmony.dll), by Andreas Pardeike. MIT License.
+https://github.com/pardeike/Harmony
+
+Tolk (Tolk.dll), by Davy Kager. GNU LGPL 3.
+https://github.com/dkager/tolk
+
+NVDA Controller Client (nvdaControllerClient64.dll), by NV Access. GNU LGPL 2.1.
+https://github.com/nvaccess/nvda
+
+SAAPI64.dll is the System Access client library, by Serotek.

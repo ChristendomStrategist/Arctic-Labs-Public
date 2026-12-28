@@ -1,0 +1,40 @@
+PIE ACCESS @VERSION@ - INSTALL
+
+1. Close Plague Inc and the Scenario Creator.
+2. Unzip this download to a folder of its own and run Install.cmd in it.
+3. Start Plague Inc from Steam as usual.
+
+Install.cmd finds the game in any Steam library. If it cannot, drag the PlagueInc
+folder onto it. You need nothing else: no .NET, no patcher.
+
+You can also install by hand: unzip everything straight into the PlagueInc
+folder, next to PlagueIncEvolved.exe. If you have had an earlier PIE Access, run
+the Install.cmd that lands there once, to clear out the old version.
+
+GAME UPDATES
+
+PIE Access no longer changes any of the game's files, so a Plague Inc update does
+not remove it and you do not have to install it again.
+
+An update can still change something the mod reads. The mod checks itself each
+time the game starts, and says so if anything is missing. If it cannot start at
+all, a message box tells you.
+
+COMING FROM AN EARLIER VERSION
+
+Install.cmd removes it for you. If it says an older PIE Access is built into your
+copy of the game, let Steam verify the game files as it describes, then run it
+again.
+
+TO UNINSTALL
+
+Run Uninstall.cmd. To play once without the mod, open doorstop_config.ini in the
+PlagueInc folder and change enabled = true to enabled = false.
+
+LOGS, FOR BUG REPORTS
+
+PIE-access.log, next to PlagueIncEvolved.exe
+PIE-access-SC.log, in the ScenarioCreator folder
+loader.log, in the PIE-Access folder, if the mod does not start
+
+The key chart is KEYS.md.

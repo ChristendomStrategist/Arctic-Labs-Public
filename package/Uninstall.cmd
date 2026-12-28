@@ -1,0 +1,85 @@
+@echo off
+setlocal
+title PIE Access removal
+rem Finds Plague Inc: a folder given on the command line, this folder, then every Steam library.
+set "GAME="
+if not "%~1"=="" if exist "%~1\PlagueIncEvolved.exe" set "GAME=%~1"
+if not "%~1"=="" if not defined GAME echo There is no PlagueIncEvolved.exe in "%~1".& goto :fail
+if not defined GAME if exist "%~dp0PlagueIncEvolved.exe" set "GAME=%~dp0."
+if defined GAME goto :found
+set "STEAM="
+for /f "tokens=2,*" %%A in ('reg query "HKCU\Software\Valve\Steam" /v SteamPath 2^>nul ^| "%SystemRoot%\System32\find.exe" "SteamPath"') do set "STEAM=%%B"
+if not defined STEAM for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\WOW6432Node\Valve\Steam" /v InstallPath 2^>nul ^| "%SystemRoot%\System32\find.exe" "InstallPath"') do set "STEAM=%%B"
+if not defined STEAM goto :notfound
+set "STEAM=%STEAM:/=\%"
+if exist "%STEAM%\steamapps\common\PlagueInc\PlagueIncEvolved.exe" set "GAME=%STEAM%\steamapps\common\PlagueInc"
+if defined GAME goto :found
+if not exist "%STEAM%\steamapps\libraryfolders.vdf" goto :notfound
+for /f usebackq^ tokens^=4^ delims^=^" %%P in (`%SystemRoot%\System32\findstr.exe /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do if exist "%%P\steamapps\common\PlagueInc\PlagueIncEvolved.exe" set "GAME=%%P\steamapps\common\PlagueInc"
+if defined GAME goto :found
+:notfound
+echo Could not find Plague Inc: Evolved.
+echo Drag the PlagueInc folder onto this file to say where it is.
+goto :fail
+:found
+echo Plague Inc is in %GAME%
+for %%P in (PlagueIncEvolved PlagueIncSC) do (
+  "%SystemRoot%\System32\tasklist.exe" /fi "imagename eq %%P.exe" 2>nul | "%SystemRoot%\System32\find.exe" /i "%%P.exe" >nul && (
+    echo %%P is still running. Close it, then run this again.
+    goto :fail
+  )
+)
+call :cleanold "%GAME%\PlagueIncEvolved_Data\Managed" || goto :fail
+call :cleanold "%GAME%\ScenarioCreator\PlagueIncSC_Data\Managed" || goto :fail
+call :dropdoorstop "%GAME%"
+call :dropdoorstop "%GAME%\ScenarioCreator"
+for %%F in (0Harmony.dll Accessibility.dll PieLoader.dll SAAPI64.dll Tolk.dll nvdaControllerClient64.dll pie-access-version.txt loader.log loader-SC.log starting.tmp starting-SC.tmp LICENSES.txt) do if exist "%GAME%\PIE-Access\%%F" del "%GAME%\PIE-Access\%%F"
+rd "%GAME%\PIE-Access" 2>nul
+if exist "%GAME%\ScenarioCreator\PIE-Access\PieLoader.dll" del "%GAME%\ScenarioCreator\PIE-Access\PieLoader.dll"
+rd "%GAME%\ScenarioCreator\PIE-Access" 2>nul
+echo.
+echo PIE Access is removed. The game's own files were not changed.
+echo.
+pause
+exit /b 0
+:fail
+echo.
+echo PIE Access was not removed.
+pause
+exit /b 1
+
+rem Another mod can use the same loader, so its files go only when they are ours.
+:dropdoorstop
+if not exist "%~1\doorstop_config.ini" exit /b 0
+"%SystemRoot%\System32\findstr.exe" /c:"PieLoader.dll" "%~1\doorstop_config.ini" >nul || exit /b 0
+del "%~1\doorstop_config.ini"
+if exist "%~1\winhttp.dll" del "%~1\winhttp.dll"
+exit /b 0
+
+rem %1 is one application's Managed folder. Takes out everything PIE Access 1.14.2 and earlier put
+rem there. The game's own code file is only touched when an old PIE Access is still patched into it.
+:cleanold
+if not exist "%~1\Assembly-CSharp.dll" exit /b 0
+"%SystemRoot%\System32\findstr.exe" /m /c:"AccessibilityMgr" /c:"PIEBootstrap" /c:"SCBootstrap" "%~1\Assembly-CSharp.dll" >nul || goto :notpatched
+if not exist "%~1\Assembly-CSharp.dll.pie-vanilla.bak" goto :verify
+"%SystemRoot%\System32\findstr.exe" /m /c:"AccessibilityMgr" /c:"PIEBootstrap" /c:"SCBootstrap" "%~1\Assembly-CSharp.dll.pie-vanilla.bak" >nul && goto :verify
+copy /y "%~1\Assembly-CSharp.dll.pie-vanilla.bak" "%~1\Assembly-CSharp.dll" >nul || goto :denied
+echo Put the game's own file back in place of the one an older PIE Access changed.
+:notpatched
+for %%F in (Assembly-CSharp.dll.pie-vanilla.bak Accessibility.dll 0Harmony.dll Tolk.dll nvdaControllerClient64.dll SAAPI64.dll) do if exist "%~1\%%F" del "%~1\%%F"
+if exist "%~1\Accessibility\" (
+  for %%F in (Tolk.dll nvdaControllerClient64.dll SAAPI64.dll pie-access-version.txt) do if exist "%~1\Accessibility\%%F" del "%~1\Accessibility\%%F"
+  rd "%~1\Accessibility" 2>nul
+)
+exit /b 0
+:verify
+echo.
+echo An older PIE Access is built into this copy of the game, with no original to go back to.
+echo Let Steam restore it first:
+echo   In Steam, open the properties of Plague Inc: Evolved, choose Installed Files,
+echo   then Verify integrity of game files.
+echo Then run this again. Your saves and settings are not affected.
+exit /b 1
+:denied
+echo Windows would not let this change files in the game folder.
+exit /b 1
