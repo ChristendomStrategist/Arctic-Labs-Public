@@ -1,0 +1,12 @@
+{
+	"Name": "NVDA Accessibility Enhancements",
+	"ID": "nvda accessibility",
+	"Author": "Arctic Labs",
+	"Description": "Enhances accessibility for NVDA and other screen readers. Fully accessible Garden, Pantheon, Grimoire, Dragon, Santa, buildings with levels, wrinklers, and more.",
+	"ModVersion": 17,
+	"GameVersion": 2.053,
+	"Date": "15/07/2026",
+	"Dependencies": [],
+	"Disabled": 0,
+	"AllowSteamAchievs": 1
+}
