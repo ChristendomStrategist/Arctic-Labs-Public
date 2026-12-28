@@ -1,0 +1,155 @@
+VI Millionaire 2.3.0 — screen-reader accessibility for
+Who Wants to Be a Millionaire? – New Edition
+
+INSTALLING
+----------
+
+1. Install MelonLoader 0.7 or later, and POINT IT AT WWTBAM.exe.
+
+   https://melonwiki.xyz/
+
+   This step has a trap in it, and it is the one thing most likely to go
+   wrong. The game's Steam folder contains WWTBAM.app as well as WWTBAM.exe —
+   a leftover Macintosh version shipped in the same download. If MelonLoader
+   is pointed at the folder, or picks the game for you, it can choose the
+   Macintosh one and install the Macintosh loader: a MelonLoader.Bootstrap.dylib
+   and a melonloader-launch.sh, neither of which does anything on Windows.
+
+   Nothing then warns you. The game starts normally, no error appears, and
+   this mod never loads, because the loader that was supposed to load it was
+   never installed for your system.
+
+   So in MelonLoader's installer, browse to the game folder and select the
+   file named exactly
+
+       WWTBAM.exe
+
+   Check it worked before going on. After installing, the game folder should
+   contain a file called
+
+       version.dll
+
+   If there is no version.dll, MelonLoader did not install for Windows.
+   Run its installer again and select WWTBAM.exe. Anything called
+   MelonLoader.Bootstrap.dylib or melonloader-launch.sh is from the Macintosh
+   build and can be deleted; it does nothing here either way.
+
+2. Copy everything in this archive into your game folder — the folder holding
+   WWTBAM.exe — and let it merge.
+
+   That puts the mod in Mods\, and the three speech libraries beside the
+   executable where Tolk needs them:
+
+       <game folder>\Mods\VI_Millionaire.dll
+       <game folder>\Tolk.dll
+       <game folder>\nvdaControllerClient64.dll
+       <game folder>\SAAPI64.dll
+
+3. Start your screen reader, then start the game.
+
+That is the whole installation. Tolk and both of its client libraries ship
+here, 64-bit, so there is nothing else to fetch and no way to end up with Tolk
+loading successfully and then producing no sound.
+
+The mod says "Millionaire accessibility ready" once it is up, and tells you
+if any feature could not attach to your version of the game.
+
+NOTHING WAS SPOKEN
+------------------
+
+Work through these in order. The first one covers most reports.
+
+1. Is there a file called MelonLoader\Latest.log inside the game folder,
+   written the last time you played?
+
+   No log at all means MelonLoader never ran, and the mod was never given the
+   chance to load. That is almost always the Macintosh-loader problem in step
+   1 above: check for version.dll in the game folder, and if it is missing,
+   re-run MelonLoader's installer and select WWTBAM.exe.
+
+2. If there is a log, open it and look near the top for
+
+       VI Millionaire v2.3.0
+
+   If that line is absent, MelonLoader ran but did not load the mod. Check
+   that VI_Millionaire.dll is in the Mods folder — <game folder>\Mods\, not
+   loose in the game folder and not in a folder inside Mods.
+
+3. If that line is there but you heard nothing, the mod loaded and could not
+   speak. The log says why in one line: a missing Tolk.dll names every folder
+   it searched, and a 32/64-bit mismatch says so explicitly. Check that
+   Tolk.dll, nvdaControllerClient64.dll and SAAPI64.dll are beside WWTBAM.exe
+   and not inside Mods.
+
+Latest.log is the right thing to attach to a bug report in every one of those
+cases, including the first, where its absence is the answer.
+
+Press F6 at any time for the key list, starting with the screen you are on.
+
+THE LOADER'S CONSOLE WINDOW
+---------------------------
+
+MelonLoader opens a console window next to the game, which for this mod's
+players is just a second entry in the alt-tab list that never says anything
+useful. The mod hides it on startup.
+
+To hide it even earlier — before it ever appears — open
+UserData\Loader.cfg and set
+
+    hide_console = true
+
+in the [console] section. That is MelonLoader's own setting and it takes
+effect sooner than the mod can. While you are in that file,
+
+    disable_start_screen = true
+
+in the [loader] section removes MelonLoader's splash window too. It does not
+make the game load any faster; it is one less window in the way.
+
+To get the console back, set HideConsole = false in the VI_Millionaire
+section of UserData\MelonPreferences.cfg, and hide_console = false in
+Loader.cfg. Either way MelonLoader\Latest.log is written in full, so nothing
+is lost by leaving the window hidden — bug reports come from that file.
+
+IF YOU TESTED AN EARLIER BUILD
+------------------------------
+
+The mod used to be called WWTBAM Access, and its file used to be
+WWTBAM_Access.dll. Delete that file:
+
+    <game folder>\Mods\WWTBAM_Access.dll
+
+The new one has a different name, so copying this archive over the top will
+not replace it — both would sit in Mods\ and MelonLoader would load the pair,
+speaking every announcement twice. MelonLoader\Latest.log names what it loaded
+near the top; it should say "VI Millionaire v2.3.0" once and nothing else.
+
+Your settings are under a new heading, so any you had changed are back at
+their defaults. To keep them instead, open UserData\MelonPreferences.cfg
+before starting the game and rename the line
+
+    [WWTBAM_Access]
+
+to
+
+    [VI_Millionaire]
+
+WHAT IS IN HERE
+---------------
+
+  Mods\VI_Millionaire.dll    the mod
+  Tolk.dll                   speech, via your screen reader
+  nvdaControllerClient64.dll NVDA support, used by Tolk
+  SAAPI64.dll                System Access support, used by Tolk
+  README.md                  full key reference and settings
+  CHANGELOG.md               what changed and why
+  licences\                  terms for the three libraries above
+
+The speech libraries are not part of this mod. They are redistributed
+unmodified under their own licences — Tolk under LGPLv3, the NVDA controller
+client under LGPLv2.1 — and licences\THIRD-PARTY.txt names each one, where its
+source is, and how to verify the binaries against Tolk's own release.
+
+CHANGELOG.md records what was fixed and, more usefully, why — several of the
+game's own state flags report the opposite of the truth, and the notes say
+which.

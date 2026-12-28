@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The shipping build.
+
+        dotnet build wwmmod/wwm.csproj -p:GameDir="D:\Steam\steamapps\common\Who Wants To Be A Millionaire"
+
+    GameDir defaults to a standard Steam library path. Override it on the command line, or set
+    a WWTBAM_DIR environment variable, rather than editing this file — the previous version
+    hard-coded one machine's "k:\SteamLibrary\..." into every HintPath, so nobody else could
+    build it.
+
+    To type-check without the game installed, build wwm.stubcheck.csproj instead.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>VI_Millionaire</AssemblyName>
+    <RootNamespace>VI_Millionaire</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == '' and '$(WWTBAM_DIR)' != ''">$(WWTBAM_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Who Wants To Be A Millionaire</GameDir>
+    <GameManagedDir>$(GameDir)\WWTBAM_Data\Managed</GameManagedDir>
+
+    <!--
+      MelonLoader normally lives inside the game folder. It can be pointed elsewhere with
+      -p:MelonDir=..., which is how the mod can be compiled before MelonLoader is installed:
+      any MelonLoader net35 or net472 folder supplies the same reference assemblies.
+    -->
+    <MelonDir Condition="'$(MelonDir)' == ''">$(GameDir)\MelonLoader\net35</MelonDir>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(GameManagedDir)')"
+           Text="Game not found at &quot;$(GameDir)&quot;. Pass -p:GameDir=... with your install path, or build wwm.stubcheck.csproj to type-check without the game." />
+    <Error Condition="!Exists('$(MelonDir)')"
+           Text="MelonLoader not found at &quot;$(MelonDir)&quot;. Install MelonLoader for the game, or pass -p:MelonDir=... pointing at any MelonLoader net35/net472 folder." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!--
+    Note what is missing: Assembly-CSharp. The mod resolves every game type by name at runtime
+    through GameReflect, so it neither references the game's own assembly nor breaks when the
+    game renames a class. That is also why a game update costs one feature rather than the
+    whole mod.
+  -->
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(MelonDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MelonLoader">
+      <HintPath>$(MelonDir)\MelonLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Core\**\*.cs" />
+    <Compile Include="Screens\**\*.cs" />
+    <Compile Include="Patches\**\*.cs" />
+  </ItemGroup>
+
+</Project>
