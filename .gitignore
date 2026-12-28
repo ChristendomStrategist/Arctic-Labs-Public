@@ -1,0 +1,36 @@
+# Build outputs
+output/
+split/
+full_extract/
+tools/
+extracted/
+
+# Large files (not needed in repo)
+*.exe
+*.pck
+*.patch
+*.zip
+
+# Reference extraction of the game's own scripts, used only to diff patches
+# against (see src/patches/CONVENTIONS.md). Regenerate with:
+#   GodotPCKExplorer.Console.exe -e "<game>\Buckshot Roulette.vanilla.bak" vanilla_baseline
+# then delete everything that isn't a .gd file. Never commit it — it is the
+# developer's code, not ours.
+vanilla_baseline/
+
+# Keep delta_patcher structure but not the huge patch file
+delta_patcher/accessibility.patch
+delta_patcher/xdelta3-3.1.0-x86_64.exe
+
+# Working files
+CLAUDE.md
+CLAUDE_README.md
+discord_writeup.txt
+
+# Claude CLI
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

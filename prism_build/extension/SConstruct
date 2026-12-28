@@ -1,0 +1,21 @@
+#!/usr/bin/env python
+# Builds the Prism GDExtension against the godot-cpp checked out in
+# ./godot-cpp (4.1 branch). Produces bin/prism_gdextension.dll.
+#
+#   scons platform=windows target=template_release arch=x86_64
+#
+import os
+
+env = SConscript("godot-cpp/SConstruct")
+
+env.Append(CPPPATH=["src/"])
+sources = Glob("src/*.cpp")
+
+# Fixed, un-suffixed output name so the file dropped next to the game exe and
+# the path inside prism.gdextension stay simple and predictable.
+library = env.SharedLibrary(
+    "bin/prism_gdextension" + env["SHLIBSUFFIX"],
+    source=sources,
+)
+
+Default(library)

@@ -1,0 +1,12 @@
+; Prism GDExtension descriptor.
+; Loaded at runtime by AccessibilityManager via GDExtensionManager.load_extension()
+; from the folder next to the game executable. The library path is resolved
+; relative to THIS file's location, so prism_gdextension.dll must sit beside it.
+[configuration]
+entry_symbol = "prism_library_init"
+compatibility_minimum = "4.1"
+
+[libraries]
+windows.x86_64 = "prism_gdextension.dll"
+windows.release.x86_64 = "prism_gdextension.dll"
+windows.debug.x86_64 = "prism_gdextension.dll"

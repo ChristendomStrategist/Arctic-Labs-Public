@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Targets .NET Framework 4.8, which ships in-box on Windows 10/11 — so the patcher
+    is just the app plus its embedded payload (~10 MB) and players need no runtime
+    install. This matches the original design (see ../build-patcher.py's header).
+
+    Built with `dotnet publish`, NOT csc.exe from VS Build Tools as the old
+    build-patcher.py did — VS isn't required. The reference assemblies that used to
+    come from VS are supplied by the Microsoft.NETFramework.ReferenceAssemblies
+    package below, so a bare .NET SDK can build a .NET Framework target.
+
+    A self-contained net8.0-windows build also works (kept at
+    BuckshotAccessPatcher.csproj.net8.bak) but bundles the whole runtime, which cost
+    ~71 MB for no user-visible benefit here.
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BuckshotAccessPatcher</AssemblyName>
+    <RootNamespace>BuckshotAccessPatcher</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyTitle>Buckshot Access Patcher</AssemblyTitle>
+    <Product>Buckshot Access</Product>
+    <AssemblyVersion>1.4.0.0</AssemblyVersion>
+    <FileVersion>1.4.0.0</FileVersion>
+    <Version>1.4.0</Version>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- .NET Framework reference assemblies, so no Visual Studio / targeting pack
+         install is needed to build this. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ZipFile.ExtractToDirectory (MainForm.cs) lives here on .NET Framework. -->
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The mod payload (pckexplorer + m\ scripts + screen-reader DLLs), embedded under
+         the fixed logical name "payload.zip" that MainForm.cs's WriteResource() call
+         looks up via GetManifestResourceStream("payload.zip"). Rebuild
+         ../build/patcher_payload.zip before publishing — see ../../BUILDING.md. -->
+    <EmbeddedResource Include="..\build\patcher_payload.zip">
+      <LogicalName>payload.zip</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
