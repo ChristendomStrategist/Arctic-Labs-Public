@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Voice of the Frontiers is a standalone companion application, not an injected
+    plugin. Star Traders: Frontiers is a 32-bit native cocos2d-x game with no
+    mod loader, so the accessibility layer runs as its own process: it reads the
+    game's on-screen UI over the process boundary and speaks it, the way a
+    screen reader reads any other window. It targets in-box .NET Framework 4.8
+    (no runtime to download) and must be x86 so it can load the 32-bit Tolk and
+    so pointer arithmetic against the 32-bit game matches.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <AssemblyName>VoiceOfTheFrontiers</AssemblyName>
+    <RootNamespace>VoiceOfTheFrontiers</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <UseWindowsForms>false</UseWindowsForms>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <OutputPath>..\..\build\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>embedded</DebugType>
+    <AssemblyTitle>Voice of the Frontiers</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The RTTI class map is read from the running game at attach (Game\Rtti.cs); tools\gen_rtti_map.py writes the same map from the exe, for comparison. -->
+    <None Remove="Game\*.tsv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The screen-reader bridge (Tolk and NVDA's client) sits next to the exe. -->
+    <None Include="..\..\vendor\tolk\Tolk.dll" Link="Tolk.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\vendor\tolk\nvdaControllerClient32.dll" Link="nvdaControllerClient32.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
