@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- FTL is a 32-bit native game. FtlAccess Plus runs inside it on the in-box
+         .NET Framework, started by the native WINMM.dll proxy and the ilasm boot
+         DLL, and hooks FtlAccess.dll 1.2.0 in memory. -->
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <AssemblyName>FtlAccessPlus</AssemblyName>
+    <RootNamespace>FtlAccessPlus</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputPath>..\..\build\FtlAccessPlus\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>embedded</DebugType>
+    <Version>1.0.1</Version>
+  </PropertyGroup>
+
+</Project>

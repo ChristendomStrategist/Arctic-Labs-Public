@@ -1,0 +1,103 @@
+FtlAccess Plus @VERSION@
+
+An add-on for FtlAccess 1.2.0, the screen reader mod for FTL: Faster Than
+Light by Makenann. It adds two things to FtlAccess and fixes one bug.
+
+
+What it adds
+
+1. First-letter navigation.
+   In FtlAccess's menus, press a letter to move to the next item that starts
+   with it. Press it again for the next one. At the end of the list the search
+   goes back to the top. If nothing starts with that letter, focus stays where
+   it was and nothing is said.
+   - It works in the main menu, options, the ship builder and its ship list,
+     statistics, the language chooser, the game over screen, the FtlAccess
+     menu (F12), the pause menu, events, dialogs, Ship Info, the Store, and
+     Ship Review with all its lists and target selectors.
+   - In Ship Review, letters navigate instead of running FTL's letter hotkeys
+     (powering a system, opening doors). Those hotkeys still work once Ship
+     Review is closed, and inside it Left, Right and Enter still act on
+     systems. Number keys and other keys are unchanged.
+   - Text fields, such as renaming your ship, keep their letters.
+   - On Ship Info and the Store, every letter navigates, also letters that
+     are FTL hotkeys elsewhere (such as O for Options). FtlAccess never passed
+     letters to FTL on these screens.
+   - It is off on the star map, in the message history, in the tutorial and in
+     the credits.
+
+2. Weapon hotkeys open the target selector in combat.
+   While an enemy ship is present, FTL's weapon 1 to 4 hotkeys (1 to 4 unless
+   you changed them) open FtlAccess's targeting for that weapon. It is the same
+   selector you reach with Tab, Weapons, Enter.
+   - During normal play, the hotkey opens Ship Review, which pauses the game,
+     and goes straight to targeting, like FtlAccess's own teleporter and
+     hacking hotkeys.
+   - When you choose a target, or cancel with Escape, Ship Review closes and
+     you hear whether the game resumed.
+   - Inside Ship Review, the hotkey switches to that weapon's targeting.
+   - With no enemy present, the hotkeys do what they always did.
+
+Version 1.0.0 also made Control+Arrows on the beacon map visit reachable
+beacons. This version removes that: Control+Arrows again visit only beacons
+with a store, quest or exit marker, as in FtlAccess itself.
+
+The bug it fixes: on the Upgrades tab of Ship Info, Space now reads the
+description of the focused system. In FtlAccess 1.2.0 it read the description
+of whichever system was under the mouse pointer, the same one for every
+system.
+
+
+What you need
+
+- FTL with FtlAccess 1.2.0 installed and working.
+- Windows 10 or 11. The add-on uses .NET Framework 4.8, which Windows 11 and
+  Windows 10 (version 1903 and later) already have.
+
+
+Installing
+
+1. Close FTL.
+2. Extract the whole zip, for example with Extract All in File Explorer.
+3. In the extracted folder, run Install.cmd. It finds FTL through Steam. If it
+   cannot, it asks you to type or paste the folder that holds FTLGame.exe.
+   It reads out what it did and waits for a key press before closing.
+4. Start FTL through FtlAccessLauncher as usual.
+
+To update FtlAccess Plus later, install the new version the same way. It
+replaces the old one.
+
+
+Removing
+
+Close FTL and run Uninstall.cmd.
+
+Installing and removing never change FTL or FtlAccess. The add-on adds two
+things next to FTLGame.exe:
+- WINMM.dll, a small file that passes all its work on to Windows' own
+  winmm.dll and starts the add-on;
+- the FtlAccessPlus folder.
+If another mod already put a WINMM.dll there, Install.cmd stops and changes
+nothing.
+
+
+When FtlAccess updates
+
+This version only works with FtlAccess 1.2.0. If FtlAccess is updated, the
+add-on turns itself off and FtlAccess works as it normally does, until there
+is an FtlAccess Plus for the new version.
+
+
+If something goes wrong
+
+The add-on writes a log each time FTL starts:
+FtlAccessPlus\FtlAccessPlus.log in the FTL folder. If the add-on could not
+start at all, there is a file called FtlAccessPlus-boot-error.txt in the same
+folder instead. Send that file to whoever gave you the add-on.
+
+
+License
+
+FtlAccess Plus is free software under the GNU General Public License,
+version 3, like FtlAccess. The license is in LICENSE.txt, and the add-on's
+source code is in the "source" folder.
