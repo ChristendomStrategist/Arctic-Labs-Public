@@ -55,12 +55,14 @@ if exist "%GAME%\ScenarioCreator\PlagueIncSC.exe" (
 echo.
 echo PIE Access is installed. Start Plague Inc from Steam as usual.
 echo Game updates no longer remove it, so there is no need to run this again after one.
+if defined GLACIER exit /b 0
 echo.
 pause
 exit /b 0
 :copyfail
 echo Windows would not let this copy files into the game folder.
 :fail
+if defined GLACIER exit /b 1
 echo.
 echo PIE Access was not installed.
 pause
@@ -83,6 +85,11 @@ if exist "%~1\Accessibility\" (
 )
 exit /b 0
 :verify
+rem Glacier shows the player only the last line, and has a Retry button.
+if defined GLACIER (
+  echo An older PIE Access is built into this copy of the game. In Steam, open the properties of Plague Inc: Evolved, choose Installed Files, then Verify integrity of game files. When that is done, choose Retry here. Your saves are not affected.
+  exit /b 1
+)
 echo.
 echo An older PIE Access is built into this copy of the game, with no original to go back to.
 echo Let Steam restore it first:
