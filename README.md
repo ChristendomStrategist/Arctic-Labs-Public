@@ -12,7 +12,6 @@ Sources of the released [Arctic Labs](https://arctic-labs.com) accessibility pro
 | Darkest Skies | [darkest-skies](../../tree/darkest-skies) | 0.2.1 | Original |
 | Darkest Underworlds | [darkest-underworlds](../../tree/darkest-underworlds) | 0.3.0 | Original |
 | FTL Access Plus | [ftl-access-plus](../../tree/ftl-access-plus) | 1.0.1 | Original |
-| Hearthstone Maccess | [hearthstone-maccess](../../tree/hearthstone-maccess) | 37.2.3 | Decompiled, Windows only |
 | PIE-Access | [pie-access](../../tree/pie-access) | 2.0 | Original, begun from a decompiled release |
 | Trivia TVI | [trivia-tvi](../../tree/trivia-tvi) | 0.3.0 | Original |
 | Unseen Flips | [unseen-flips](../../tree/unseen-flips) | 0.3.0 | Decompiled |
