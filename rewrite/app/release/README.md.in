@@ -1,0 +1,43 @@
+# Hearthstone Maccess
+
+Hearthstone Maccess is an unofficial version of Hearthstone Access for Mac and Windows. It adds keyboard controls and speech to matches, Battlegrounds, Arena, adventures, Mercenaries, the collection, the shop and other menus. You can use a screen reader or your computer's built-in voice.
+
+The Hearthstone Access team created the original mod. Maccess was developed independently with help from an AI assistant. Neither the Hearthstone Access team nor Blizzard Entertainment supports this version. Please send bug reports to this project's [Issues page](https://github.com/@REPO@/issues).
+
+## Download
+
+[Get the latest release](https://github.com/@REPO@/releases/latest) or choose a file below.
+
+- [Mac disk image](https://github.com/@REPO@/releases/latest/download/Hearthstone-Maccess-for-Mac.dmg)
+- [Windows ZIP (test build)](https://github.com/@REPO@/releases/latest/download/Hearthstone-Maccess-for-Windows.zip)
+- [Quick installation guide (plain text)](https://github.com/@REPO@/releases/latest/download/Quick-Install.txt)
+- [Mac and Windows key bindings](https://github.com/@REPO@/blob/main/docs/key-bindings.md)
+
+The extra ZIP files support existing automatic updaters.
+
+## What you need
+
+- Hearthstone installed through Battle.net. On a Mac, in the Applications folder.
+- A Mac with macOS 12 or later (what Hearthstone itself needs), and VoiceOver or the Mac's system voice. Apple silicon and Intel Macs are both supported; Intel Macs haven't been tested yet.
+- Or a PC with Windows 10 or 11, and NVDA, JAWS or another screen reader, or the Windows voice.
+
+## Quick installation
+
+@QUICK_INSTALL@
+
+## Updates
+
+If you installed through Glacier, use Glacier to update the mod.
+
+The standalone installer's background helper reapplies the mod after Hearthstone updates. It also checks GitHub for new Maccess releases and can install them while the game is closed. To check manually, choose **Check for updates** in the installer or press **F3** in the game and choose **Check for a newer version of Hearthstone Maccess**.
+
+To keep update checks but install updates yourself, create a file named `no-auto-update` in the Accessibility folder inside the Hearthstone folder. To turn off checks entirely, create `no-update-check` there.
+
+## Reporting a problem
+
+In the game, press **F3**, open **Logs** and choose **Send a bug report with your log**. Choose **Copy the log and open GitHub** to copy recent log entries and open the report form. Describe what happened, paste the log and check it for private information before submitting. You need a GitHub account.
+
+You can also open a report directly on the [Issues page](https://github.com/@REPO@/issues). If the mod won't start or install, check the following logs for private information before attaching them.
+
+- On Mac, look for `Hearthstone Maccess.log` in `~/Library/Logs` and `keep-mod-installed.log` in `/Applications/Hearthstone/Accessibility`.
+- On Windows, look for `install.log` and `helper.log` in `Accessibility\HearthstoneAccess` inside the Hearthstone folder.

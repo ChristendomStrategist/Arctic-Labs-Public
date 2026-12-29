@@ -1,0 +1,30 @@
+Hearthstone Maccess @VERSION@ is an unofficial screen reader mod for Hearthstone on Mac and Windows.
+
+- [Download for Mac (DMG)](https://github.com/@REPO@/releases/download/v@VERSION@/Hearthstone-Maccess-for-Mac.dmg)
+- [Download for Windows (ZIP, test build)](https://github.com/@REPO@/releases/download/v@VERSION@/Hearthstone-Maccess-for-Windows.zip)
+- [Download the quick installation guide (plain text)](https://github.com/@REPO@/releases/download/v@VERSION@/Quick-Install.txt)
+- [Read the Mac and Windows key bindings](https://github.com/@REPO@/blob/v@VERSION@/docs/key-bindings.md)
+
+## What's new in @VERSION@
+
+The Mac and Windows builds include the fixes from 37.2.1 through 37.2.3. If you already have one of those versions, open the new standalone installer. Choose **Update Hearthstone Maccess** or **Install this build**, whichever it offers.
+
+- **Battlegrounds** reads attacks and hero damage more reliably, including the first attack after you switch back to the game. Moving a minion no longer repeats its old position or announces a new summon. Repeated “HeroPower triggered” messages after combat are gone.
+- **Duos** lets you read your partner's hero choices while you wait and follow consecutive Discover choices. Switching boards clears unconfirmed hero selections and reroll prompts.
+- **Mercenaries** clears a zone, bounty or party preview when you move away. Press Enter to preview it again. You can no longer confirm a locked bounty or start with a party that changed or was withdrawn.
+- **Shop** navigation now lets you press Backspace to return from bundle details to the ranks, then again to return to the same shop item. If a web offer changes before you confirm, the shop refreshes.
+- **Skipping tips** also hides loading and matchmaking tips and optional Battlegrounds bubbles. Press Space to hear the queue time. Tutorial instructions still play.
+- **Mac speech** recovers sooner when the system voice stalls. In the Mac layout, use Option+Return to activate an item if another app uses Option+Space.
+- **Uninstalling** now gives you two choices in both standalone installers. Choose **Uninstall and keep settings** to save your preferences and wording, or **Complete uninstall** to remove those files, logs and Maccess backups after confirmation.
+
+## Quick installation
+
+@QUICK_INSTALL@
+
+## Updates and support
+
+Standalone installations can update automatically while the game is closed. You can also check for updates from the installer or the mod options (F3). If you installed through Glacier, use Glacier to update. The Mac ZIP and the older Hearthstone-Access filenames support existing updaters. SHA256SUMS.txt lists the checksums for the downloads.
+
+The Mac app supports Apple silicon and Intel. The Windows installer is a test build for Windows 10 and 11. Use VoiceOver or the system voice on Mac, and NVDA, JAWS or the Windows voice on Windows. Packaging now checks that both Windows ZIPs include all three speech libraries. Installation and live play on a Windows PC still need testing.
+
+This project is independent of Blizzard and the Hearthstone Access team. Report problems on [this project's Issues page](https://github.com/@REPO@/issues). See [Apple's guidance on unverified apps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) for help with the Mac security prompt.
