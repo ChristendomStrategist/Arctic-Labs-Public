@@ -14,6 +14,7 @@ Sources of the released [Arctic Labs](https://arctic-labs.com) accessibility pro
 | FTL Access Plus | [ftl-access-plus](../../tree/ftl-access-plus) | 1.0.1 | Original |
 | PIE-Access | [pie-access](../../tree/pie-access) | 2.0 | Original, begun from a decompiled release |
 | Trivia TVI | [trivia-tvi](../../tree/trivia-tvi) | 0.3.0 | Original |
+| Type To Continue Access | [ttc-access](../../tree/ttc-access) | 0.1.2 | Original |
 | Unseen Flips | [unseen-flips](../../tree/unseen-flips) | 0.3.0 | Decompiled |
 | Vi Millionaire | [vi-millionaire](../../tree/vi-millionaire) | 2.3.0 | Original |
 | Voice of the Frontiers | [voice-of-the-frontiers](../../tree/voice-of-the-frontiers) | 0.5.0 | Original |
